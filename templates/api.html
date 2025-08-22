@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doc2MD API Docs</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">← Back to Home</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Doc2MD REST API</h1>
+    <p>Convert documents to Markdown via REST API.</p>
+
+    <h2>Endpoint</h2>
+    <pre><code>POST /convert</code></pre>
+
+    <h2>Example: curl</h2>
+    <pre><code>curl -X POST "https://yourapp.com/convert" \
+  -F "file=@sample.docx"</code></pre>
+
+    <h2>Example: Python</h2>
+    <pre><code>import requests
+
+with open("sample.docx", "rb") as f:
+    r = requests.post("https://yourapp.com/convert", files={"file": f})
+print(r.text)</code></pre>
+
+    <h2>Example: Node.js</h2>
+    <pre><code>import fetch from "node-fetch";
+import fs from "fs";
+
+const file = fs.createReadStream("sample.docx");
+const res = await fetch("https://yourapp.com/convert", {
+  method: "POST",
+  body: new FormData().append("file", file),
+});
+console.log(await res.text());</code></pre>
+
+    <p>👉 <b>Pro users</b> get API keys for authentication.</p>
+  </main>
+</body>
+</html>
